@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Healthy Diet Suggestions{% endblock %}
+
+{% block content %}
+<div class="container content-wrapper fade-in">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1><i class="fas fa-leaf text-success"></i> Healthy Diet Suggestions</h1>
+            <p class="lead text-muted">A quick guide to building balanced meals and staying healthy.</p>
+            <hr>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-gradient"><i class="fas fa-utensils"></i> The Balanced Plate</div>
+                <div class="card-body">
+                    <p class="card-title">Visualize your meals for optimal nutrition.</p>
+                    <p>A balanced plate should generally follow these proportions:</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><span class="badge bg-success text-white p-2 me-2">50%</span> <strong>Vegetables & Fruits:</strong> Focus on variety and color. These provide essential vitamins, minerals, and fiber.</li>
+                        <li class="mb-2"><span class="badge bg-primary text-white p-2 me-2">25%</span> <strong>Lean Protein:</strong> Include poultry, fish, beans, tofu, or eggs. Protein helps build and repair tissue.</li>
+                        <li class="mb-2"><span class="badge bg-info text-white p-2 me-2">25%</span> <strong>Complex Carbohydrates:</strong> Choose whole grains like brown rice, quinoa, or whole-wheat bread for sustained energy.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-gradient"><i class="fas fa-water"></i> Hydration & Habits</div>
+                <div class="card-body">
+                    <h5 class="card-title">Don't Forget the Basics</h5>
+                    
+                    <div class="meal-item">
+                        <strong>Hydrate Wisely:</strong> Drink at least 8 glasses of water a day. Avoid sugary sodas and limit fruit juices.
+                        <p class="suggestion-text">Tip: Keep a water bottle handy and add slices of lemon or cucumber for flavor.</p>
+                    </div>
+
+                    <div class="meal-item">
+                        <strong>Practice Mindful Eating:</strong> Eat slowly, savor your food, and pay attention to when you feel full. This prevents overeating.
+                        <p class="suggestion-text">Tip: Turn off screens (TV, phone) during meals to focus on your food.</p>
+                    </div>
+
+                    <div class="meal-item">
+                        <strong>Plan Ahead:</strong> Use your meal planner to schedule meals and prep ingredients, making healthy choices easier.
+                        <p class="suggestion-text">Tip: Meal prep saves time and energy, especially during busy workdays.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <h2><i class="fas fa-lightbulb text-primary"></i> Nutrient Spotlight</h2>
+            <p class="text-muted mb-4">Focus on these key areas in your meal planning.</p>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-success"><i class="fas fa-seedling"></i> Fiber Power</h5>
+                    <p>Fiber aids digestion, helps control blood sugar, and keeps you feeling full longer.</p>
+                    <p><strong>Sources:</strong> Beans, lentils, oats, whole grains, and all fruits/vegetables.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-warning"><i class="fas fa-oil-can"></i> Healthy Fats</h5>
+                    <p>Essential for brain health and vitamin absorption. Focus on unsaturated fats.</p>
+                    <p><strong>Sources:</strong> Avocados, nuts, seeds, olive oil, and fatty fish (salmon).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-danger"><i class="fas fa-candy-cane"></i> Minimize Added Sugar</h5>
+                    <p>Excessive added sugar is linked to various health issues. Check labels for hidden sugars.</p>
+                    <p><strong>Focus:</strong> Choose whole foods over processed snacks and sweetened drinks.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a href="{{ url_for('schedule_meal') }}" class="btn btn-lg btn-primary pulse">
+                <i class="fas fa-calendar-alt"></i> Start Planning Your Healthy Meals
+            </a>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Add Recipe - Meal Planner{% endblock %}
+
+{% block extra_css %}
+<style>
+    .ingredient-row {
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+    .remove-ingredient {
+        cursor: pointer;
+        color: #dc3545;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="card-title mb-4">
+                    <i class="fas fa-plus-circle"></i> Add New Recipe
+                </h2>
+                
+                <form method="POST" action="{{ url_for('add_recipe') }}">
+                    <div class="mb-4">
+                        <label for="title" class="form-label">
+                            <i class="fas fa-utensils"></i> Recipe Title
+                        </label>
+                        <input type="text" class="form-control" id="title" name="title" 
+                               placeholder="Enter recipe name" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="directions" class="form-label">
+                            <i class="fas fa-list-ol"></i> Cooking Directions
+                        </label>
+                        <textarea class="form-control" id="directions" name="directions" 
+                                  rows="5" placeholder="Enter step-by-step cooking instructions" required></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-carrot"></i> Ingredients
+                        </label>
+                        <div id="ingredients-container">
+                            <div class="ingredient-row">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <input type="text" class="form-control" name="ingredient" 
+                                               placeholder="Ingredient name" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" name="quantity" 
+                                               placeholder="Quantity" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" name="unit" 
+                                               placeholder="Unit (e.g., cups, grams)" required>
+                                    </div>
+                                    <div class="col-md-1 d-flex align-items-center">
+                                        <i class="fas fa-times remove-ingredient" onclick="removeIngredient(this)"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary btn-sm mt-2" onclick="addIngredient()">
+                            <i class="fas fa-plus"></i> Add Ingredient
+                        </button>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save"></i> Save Recipe
+                        </button>
+                        <a href="{{ url_for('view_recipes') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Recipes
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function addIngredient() {
+    const container = document.getElementById('ingredients-container');
+    const newRow = document.createElement('div');
+    newRow.className = 'ingredient-row';
+    newRow.innerHTML = `
+        <div class="row">
+            <div class="col-md-5">
+                <input type="text" class="form-control" name="ingredient" 
+                       placeholder="Ingredient name" required>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control" name="quantity" 
+                       placeholder="Quantity" required>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control" name="unit" 
+                       placeholder="Unit (e.g., cups, grams)" required>
+            </div>
+            <div class="col-md-1 d-flex align-items-center">
+                <i class="fas fa-times remove-ingredient" onclick="removeIngredient(this)"></i>
+            </div>
+        </div>
+    `;
+    container.appendChild(newRow);
+}
+
+function removeIngredient(element) {
+    const container = document.getElementById('ingredients-container');
+    if (container.children.length > 1) {
+        element.closest('.ingredient-row').remove();
+    } else {
+        alert('You must have at least one ingredient!');
+    }
+}
+</script>
+{% endblock %}

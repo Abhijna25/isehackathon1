@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule Meal - Meal Planner{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="card-title mb-4">
+                    <i class="fas fa-calendar-plus"></i> Schedule a Meal
+                </h2>
+                
+                {% if recipes %}
+                <form method="POST" action="{{ url_for('schedule_meal') }}">
+                    <div class="mb-3">
+                        <label for="recipe_id" class="form-label">
+                            <i class="fas fa-utensils"></i> Select Recipe
+                        </label>
+                        <select class="form-select" id="recipe_id" name="recipe_id" required>
+                            <option value="">Choose a recipe...</option>
+                            {% for recipe in recipes %}
+                            <option value="{{ recipe.id }}">{{ recipe.title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="meal_type" class="form-label">
+                            <i class="fas fa-clock"></i> Meal Type
+                        </label>
+                        <select class="form-select" id="meal_type" name="meal_type" required>
+                            <option value="">Select meal type...</option>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="snack">Snack</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="date" class="form-label">
+                            <i class="fas fa-calendar-day"></i> Date
+                        </label>
+                        <input type="date" class="form-control" id="date" name="date" 
+                               value="{{ today_date }}" min="{{ today_date }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="time" class="form-label">
+                            <i class="fas fa-clock"></i> Time
+                        </label>
+                        <input type="time" class="form-control" id="time" name="time" 
+                               value="12:00" required>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-check"></i> Schedule Meal
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-exclamation-circle fa-3x text-warning mb-3"></i>
+                    <h5>No recipes available</h5>
+                    <p class="text-muted">You need to add recipes before scheduling meals</p>
+                    <a href="{{ url_for('add_recipe') }}" class="btn btn-primary mt-3">
+                        <i class="fas fa-plus"></i> Add Recipe
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Set default time based on meal type
+document.getElementById('meal_type').addEventListener('change', function() {
+    const timeInput = document.getElementById('time');
+    const mealType = this.value;
+    
+    const defaultTimes = {
+        'breakfast': '08:00',
+        'lunch': '12:00',
+        'dinner': '19:00',
+        'snack': '15:00'
+    };
+    
+    if (defaultTimes[mealType]) {
+        timeInput.value = defaultTimes[mealType];
+    }
+});
+</script>
+{% endblock %}

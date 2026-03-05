@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Grocery List - Meal Planner{% endblock %}
+
+{% block extra_css %}
+<style>
+    .grocery-item {
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        border-left: 4px solid #28a745;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.2s;
+    }
+    .grocery-item:hover {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transform: translateX(5px);
+    }
+    .grocery-item.checked {
+        opacity: 0.6;
+        text-decoration: line-through;
+        border-left-color: #6c757d;
+    }
+    .print-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+    }
+    @media print {
+        .navbar, .print-btn, .btn {
+            display: none !important;
+        }
+        .grocery-item {
+            page-break-inside: avoid;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="card-title mb-0">
+                            <i class="fas fa-shopping-cart"></i> Grocery List
+                        </h2>
+                        <p class="text-muted mt-2">Aggregated from your scheduled meals</p>
+                    </div>
+                    <button onclick="window.print()" class="btn btn-outline-primary">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+                
+                {% if grocery %}
+                <div id="grocery-container">
+                    {% for item in grocery %}
+                    <div class="grocery-item" onclick="toggleCheck(this)">
+                        <div>
+                            <i class="fas fa-shopping-basket text-success me-2"></i>
+                            <strong>{{ item.name }}</strong>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary">
+                                {{ "%.2f"|format(item.total_qty) }} {{ item.unit }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="alert alert-info mt-4">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Tip:</strong> Click on items to mark them as checked while shopping!
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-shopping-basket fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">Your grocery list is empty</h4>
+                    <p class="text-muted">Schedule some meals to generate your grocery list</p>
+                    <a href="{{ url_for('schedule_meal') }}" class="btn btn-primary mt-3">
+                        <i class="fas fa-calendar-plus"></i> Schedule Meals
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<button onclick="window.print()" class="btn btn-primary btn-lg print-btn shadow">
+    <i class="fas fa-print"></i>
+</button>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleCheck(element) {
+    element.classList.toggle('checked');
+}
+</script>
+{% endblock %}
